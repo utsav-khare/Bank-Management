@@ -184,11 +184,16 @@ class Bank:
 CSS = """
 <style>
 #MainMenu, footer {visibility: hidden;}
-.block-container {padding-top: 1.6rem; max-width: 1100px;}
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    padding-top: 5rem;
+    padding-bottom: 2.5rem;
+    max-width: 1100px;
+}
 
 .hero {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
-    color: #fff; border-radius: 22px; padding: 28px 34px; margin-bottom: 1.1rem;
+    color: #fff; border-radius: 22px; padding: 28px 34px; margin: 0.5rem 0 1.1rem;
     box-shadow: 0 14px 34px rgba(79, 70, 229, .30);
 }
 .hero .label  {opacity: .8; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;}
@@ -199,9 +204,13 @@ CSS = """
     background: rgba(127, 127, 127, .09); border-radius: 16px; padding: 14px 18px;
     border: 1px solid rgba(127, 127, 127, .15);
 }
-.stTabs [data-baseweb="tab-list"] {gap: 6px;}
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px; padding-top: 0.25rem; overflow-x: auto; scrollbar-width: none;
+}
+.stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {display: none;}
 .stTabs [data-baseweb="tab"] {
     border-radius: 12px 12px 0 0; padding: 10px 16px; font-weight: 600;
+    white-space: nowrap;
 }
 div[data-testid="stForm"] {
     border-radius: 18px; border: 1px solid rgba(127, 127, 127, .20);
@@ -209,7 +218,7 @@ div[data-testid="stForm"] {
 }
 .stButton > button, .stFormSubmitButton > button {border-radius: 12px; font-weight: 600;}
 
-.brand {text-align: center; margin: 1.5rem 0 .4rem;}
+.brand {text-align: center; margin: 0.25rem 0 .4rem;}
 .brand .logo {font-size: 3rem;}
 .brand .name {font-size: 2rem; font-weight: 800;
     background: linear-gradient(90deg, #4f46e5, #db2777); -webkit-background-clip: text;
